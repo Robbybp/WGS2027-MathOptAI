@@ -11,6 +11,28 @@
   functions on the MNIST example.
 4. Wrap-up: Common pitfalls and interesting research directions
 
+## Preparation
+Please follow the instructions below to install all dependencies needed for
+this hackathon. **Run the corresponding script(s) for each section to make
+sure your dependencies are installed correctly!**
+
+### Install Python dependencies
+We require the following Python dependencies:
+1. NumPy
+2. Torch
+3. TorchVision (only necessary for obtaining the MNIST data)
+
+To install Python, turn on your computer. It is probably already installed.
+Then follow the following instructions to install our dependencies:
+1. Create a virtual environment for this package: `python3.14 -m venv env`
+2. Activate the virtual environment:
+| OS | Command |
+| -  | -       |
+| Windows | `.\env\Scripts\Activate.ps1` |
+| Mac/Linux | `source env/bin/activate` |
+
+3. Pip-install dependencies: `pip install numpy torch torchvision`
+
 ### Directory structure
 ```
 .
