@@ -18,9 +18,8 @@ sure your dependencies are installed correctly!**
 
 ### Install Python dependencies
 We require the following Python dependencies:
-1. NumPy
-2. Torch
-3. TorchVision (only necessary for obtaining the MNIST data)
+1. Torch
+2. TorchVision (only necessary for obtaining the MNIST data)
 
 To install Python, turn on your computer. It is probably already installed.
 Then follow the following instructions to install our dependencies:
@@ -78,6 +77,59 @@ You should now have the following file:
     └── weights
         └── mnist-tanh128nodes4layers.pt
 ```
+
+### Install Julia dependencies
+To install Julia, we recommend using [`juliaup`](https://github.com/julialang/juliaup).
+This will make it easy to upgrade to new versions of Julia later.
+We will install Julia dependencies in an environment specific to our MNIST experiments.
+To do this, every time we run Julia, we will use the `--project=MNIST` argument.
+After installing Julia, run the following with `julia --project=MNIST`.
+```julia
+import Pkg
+Pkg.add("JuMP")
+Pkg.add("MathOptInterface")
+Pkg.add("Ipopt")
+Pkg.add("CondaPkg")
+Pkg.add("PythonCall")
+Pkg.add("MathOptAI")
+
+import CondaPkg
+CondaPkg.add("numpy")
+CondaPkg.add("pytorch")
+```
+
+You should now see Project.toml, Manifest.toml, and CondaPkg.toml
+files in your MNIST directory.
+
+> [!NOTE]
+> We have installed CondaPkg and PythonCall in order to call Python from Julia.
+> This creates a Conda environment to manage our Python dependencies that is independent
+> of the Python environment we created earlier. This is usually convenient, but not
+> strictly necessary. For example, if we are on an HPC system with a pre-installed Python
+> we would like to use, we can set the environment variable `JULIA_CONDAPKG_BACKEND="Null"`
+> to force Julia to use whatever Python is found on the executable path.
+
+Now let's make sure our Python-from-Julia setup is working correctly.
+For a basic test, run:
+```
+julia --project=MNIST MNIST/test-pythoncall.jl
+```
+This should print some basic version about our Python dependencies.
+This script will also print some information about a neural network
+saved to a `.pt` file if we provide it as a command-line argument:
+```
+julia --project=MNIST MNIST/test-pythoncall.jl MNIST/weights/mnist-tanh128nodes4layers.pt
+```
+This should print the numbers of inputs, outputs, and trained parameters in our
+neural network:
+```
+N. inputs:             784
+N. outputs:            10
+N. trained parameters: 167818
+```
+
+Congratulations! You have just called Python from Julia. Now let's run a quick test
+to make sure we have JuMP, Ipopt, and MathOptAI installed correctly.
 
 ### Directory structure
 ```
