@@ -26,6 +26,7 @@ To install Python, turn on your computer. It is probably already installed.
 Then follow the following instructions to install our dependencies:
 1. Create a virtual environment for this package: `python3.14 -m venv env`
 2. Activate the virtual environment:
+
 | OS | Command |
 | -  | -       |
 | Windows | `.\env\Scripts\Activate.ps1` |
