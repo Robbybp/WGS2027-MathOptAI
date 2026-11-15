@@ -24,15 +24,60 @@ We require the following Python dependencies:
 
 To install Python, turn on your computer. It is probably already installed.
 Then follow the following instructions to install our dependencies:
-1. Create a virtual environment for this package: `python3.14 -m venv env`
+1. Locate your Python executable. This is likely `python`, `python3`,
+  or `python3.XX` depending on your OS and the Python version you would like to
+  use. I will just refer to this executable as `python`.
+1. Create a virtual environment for this package: `python -m venv env`
 2. Activate the virtual environment:
 
 | OS | Command |
 | -  | -       |
-| Windows | `.\env\Scripts\Activate.ps1` |
+| Windows (CMD) | `.\env\Scripts\activate.bat` |
+| Windows (PowerShell) | `.\env\Scripts\Activate.ps1` |
 | Mac/Linux | `source env/bin/activate` |
 
 3. Pip-install dependencies: `pip install numpy torch torchvision`
+4. Download the MNIST dataset of handwritten images:
+  `python MNIST/download_mnist.py`. This downloads the dataset into
+  an `MNIST` directory inside our existing `MNIST` directory.
+
+> [!NOTE]
+> Sometimes the sites that host the MNIST data go down temporarily.
+> If this download step fails, please open an issue and I will distribute the
+> data in some other way.
+
+You should now have all necessary Python dependencies installed.
+You should have a directory structure something like this:
+```
+.
+├── env
+├── LICENSE
+├── MNIST
+│   ├── download_mnist.py
+│   ├── MNIST
+│   ├── train_mnist.py
+│   └── tutorial.jl
+└── README.md
+```
+
+Now that all Python dependencies are installed, let's train a quick classifier
+for MNIST digits to make sure everything is working.
+To do this, run:
+```
+python MNIST/train_mnist.py
+```
+This will train a dense, fully-connected multi-layer perceptron
+neural network with 4 hidden layers, 128 neurons per hidden layer, and Tanh
+activation functions to classify the MNIST images as digits 0-9.
+The script will save the Python/Torch object for the trained neural
+network in a `.pt` file in the `MNIST/weights` subdirectory.
+You should now have the following file:
+```
+.
+└── MNIST
+    └── weights
+        └── mnist-tanh128nodes4layers.pt
+```
 
 ### Directory structure
 ```
