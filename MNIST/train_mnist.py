@@ -100,15 +100,6 @@ def main(args):
     )
     output_dim = 10
 
-    # Example prediction
-    if False:
-        image, label = train_dataset[100]
-        y = nn(image.reshape(input_dim))
-        pred = max(range(output_dim), key=lambda i: y[i])
-        print("Example prediction on image 100:")
-        print(f"output = {y}")
-        print(f"Prediction: {pred}")
-
     # Send model and data to device
     nn.to(args.device)
 
@@ -164,12 +155,17 @@ def main(args):
 
     fname = _get_fname(args.nodes, args.layers, args.activation)
     fpath = os.path.join(WEIGHTSDIR, fname)
-    weights = likelihood_predictor.state_dict()
+    # We'll save the full NN model rather than just weights. This is easier
+    # to load in MathOptAI.
+    #weights = likelihood_predictor.state_dict()
     if args.dry_run:
-        print(f"--dry-run set. Not saving. Would have saved weights to {fpath}")
+        print(f"--dry-run set. Not saving. Would have saved NN to {fpath}")
     else:
-        print(f"Saving weights to {fpath}")
-        torch.save(weights, fpath)
+        if not os.path.exists(WEIGHTSDIR):
+            print(f"Weights directory does not yet exist. Creating {WEIGHTSDIR}")
+            os.mkdir(WEIGHTSDIR)
+        print(f"Saving trained neural network to {fpath}")
+        torch.save(likelihood_predictor, fpath)
 
 
 if __name__ == "__main__":
