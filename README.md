@@ -2,7 +2,7 @@
 
 ### Agenda
 
-0. Homework: Install MathOptAI (with JuMP and Ipopt) and Pytorch. Train an MNIST
+0. Homework: Install MathOptAI (with JuMP and IPOPT) and Pytorch. Train an MNIST
   classifier and run an adversarial example problem.
 1. Brief introduction to MathOptAI (cover full/reduced/gray-box formulations
   and using `config` to change formulation of an activation function)
@@ -129,7 +129,39 @@ N. trained parameters: 167818
 ```
 
 Congratulations! You have just called Python from Julia. Now let's run a quick test
-to make sure we have JuMP, Ipopt, and MathOptAI installed correctly.
+to make sure we have JuMP, IPOPT, and MathOptAI installed correctly. Run the following
+to construct a small model using JuMP and MathOptAI and solve it using IPOPT:
+```
+julia --project=MNIST MNIST/test-JuMP.jl
+```
+
+### Optional licensed dependencies
+
+#### HSL linear solvers
+IPOPT uses MUMPS as its default linear solver. However, you may be able to
+achieve better performance using HSL linear solvers such as MA57 or MA86.
+To do this, obtain an HSL license and download `HSL_jll.jl` from
+[https://licences.stfc.ac.uk/products/Software/HSL/LibHSL](https://licences.stfc.ac.uk/products/Software/HSL/LibHSL).
+Then run the following Julia code (with `--project=MNIST`) to install `HSL_jll`
+in this project.
+```
+import Pkg
+Pkg.develop(path = "/full/path/to/HSL_jll.jl")
+```
+
+#### MINLP solvers
+Even though neural networks with ReLU activation functions are MIP-representable,
+we have chosen to use the NLP solver IPOPT because (a) many of our neural networks
+will have SoftMax as the last layer and (b) we would like to use a "grey box"
+formulation, where Pytorch is used for function and derivative evaluations.
+However, if you would like to compare local and global optimization with compatible
+formulations, you can install MINLP solvers by running the following Julia
+code:
+```
+import Pkg
+Pkg.add("SCIP")
+Pkg.add("Gurobi")
+```
 
 ### Directory structure
 ```
