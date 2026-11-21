@@ -6,9 +6,9 @@
   classifier and run an adversarial example problem.
 1. Brief introduction to MathOptAI (cover full/reduced/gray-box formulations
   and using `config` to change formulation of an activation function)
-2. Demonstration: Adversarial attack on CANOS-PF model
-3. Hacking time! Experiment with different network architectures and activation
+2. Hacking time! Experiment with different network architectures and activation
   functions on the MNIST example.
+3. Demonstration: Adversarial attack on CANOS-PF model
 4. Wrap-up: Common pitfalls and interesting research directions
 
 ## Preparation
@@ -26,8 +26,8 @@ Then follow the following instructions to install our dependencies:
 1. Locate your Python executable. This is likely `python`, `python3`,
   or `python3.XX` depending on your OS and the Python version you would like to
   use. I will just refer to this executable as `python`.
-1. Create a virtual environment for this package: `python -m venv env`
-2. Activate the virtual environment:
+2. Create a virtual environment for this package: `python -m venv env`
+3. Activate the virtual environment:
 
 | OS | Command |
 | -  | -       |
@@ -35,8 +35,8 @@ Then follow the following instructions to install our dependencies:
 | Windows (PowerShell) | `.\env\Scripts\Activate.ps1` |
 | Mac/Linux | `source env/bin/activate` |
 
-3. Pip-install dependencies: `pip install numpy torch torchvision`
-4. Download the MNIST dataset of handwritten images:
+4. Pip-install dependencies: `pip install numpy torch torchvision`
+5. Download the MNIST dataset of handwritten images:
   `python MNIST/download_mnist.py`. This downloads the dataset into
   an `MNIST` directory inside our existing `MNIST` directory.
 
@@ -134,6 +134,18 @@ to construct a small model using JuMP and MathOptAI and solve it using IPOPT:
 ```
 julia --project=MNIST MNIST/test-JuMP.jl
 ```
+
+Finally, let's put it all together and run a small test that embeds our neural network
+from above into an optimization problem:
+```
+julia --project=MNIST MNIST/test-MathOptAI-PythonCall.jl
+```
+
+If you are curious, this is a solve that minimizes the magnitude
+of inputs (finds the closest-to-blank image) that our NN recognizes
+as a "1" with 70% confidence. But we will go over this in more detail
+during the tutorial. For now, if you have successfully solved this optimization
+problem, you have successfully setup your environment!
 
 ### Optional licensed dependencies
 
