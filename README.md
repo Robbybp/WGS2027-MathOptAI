@@ -2,13 +2,14 @@
 
 ### Agenda
 
-0. Homework: Install MathOptAI (with JuMP and IPOPT) and Pytorch. Train an MNIST
-  classifier and run an adversarial example problem.
-1. Brief introduction to MathOptAI (cover full/reduced/gray-box formulations
-  and using `config` to change formulation of an activation function)
-2. Hacking time! Experiment with different network architectures and activation
-  functions on the MNIST example.
-3. Demonstration: Adversarial attack on CANOS-PF model
+0. Preparation: Follow the instructions below to install and test your
+  Python and Julia dependencies. **Please complete this step before
+  the hackathon!**
+1. Brief introduction to MathOptAI: What does it mean to embed neural networks
+  into optimization problems and why is it interesting?
+2. Hacking time! Experiment with different network architectures, activation
+  functions, and formulations on the MNIST example.
+3. Demonstration (if time): Adversarial attack on CANOS-PF model
 4. Wrap-up: Common pitfalls and interesting research directions
 
 ## Preparation
@@ -145,7 +146,7 @@ If you are curious, this is a solve that minimizes the magnitude
 of inputs (finds the closest-to-blank image) that our NN recognizes
 as a "1" with 70% confidence. But we will go over this in more detail
 during the tutorial. For now, if you have successfully solved this optimization
-problem, you have successfully setup your environment!
+problem, you have successfully set up your environment!
 
 ### Optional licensed dependencies
 
@@ -173,11 +174,4 @@ code:
 import Pkg
 Pkg.add("SCIP")
 Pkg.add("Gurobi")
-```
-
-### Directory structure
-```
-.
-├── CANOS
-└── MNIST
 ```
