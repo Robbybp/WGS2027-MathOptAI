@@ -113,13 +113,13 @@ files in your MNIST directory.
 Now let's make sure our Python-from-Julia setup is working correctly.
 For a basic test, run:
 ```
-julia --project=MNIST MNIST/test-pythoncall.jl
+julia --project=MNIST MNIST/test-PythonCall.jl
 ```
 This should print some basic version about our Python dependencies.
 This script will also print some information about a neural network
 saved to a `.pt` file if we provide it as a command-line argument:
 ```
-julia --project=MNIST MNIST/test-pythoncall.jl MNIST/weights/mnist-tanh128nodes4layers.pt
+julia --project=MNIST MNIST/test-PythonCall.jl MNIST/weights/mnist-tanh128nodes4layers.pt
 ```
 This should print the numbers of inputs, outputs, and trained parameters in our
 neural network:
