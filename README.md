@@ -157,7 +157,7 @@ To do this, obtain an HSL license and download `HSL_jll.jl` from
 [https://licences.stfc.ac.uk/products/Software/HSL/LibHSL](https://licences.stfc.ac.uk/products/Software/HSL/LibHSL).
 Then run the following Julia code (with `--project=MNIST`) to install `HSL_jll`
 in this project.
-```
+```julia
 import Pkg
 Pkg.develop(path = "/full/path/to/HSL_jll.jl")
 ```
@@ -170,7 +170,7 @@ formulation, where Pytorch is used for function and derivative evaluations.
 However, if you would like to compare local and global optimization with compatible
 formulations, you can install MINLP solvers by running the following Julia
 code:
-```
+```julia
 import Pkg
 Pkg.add("SCIP")
 Pkg.add("Gurobi")
