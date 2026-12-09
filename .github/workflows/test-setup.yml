@@ -1,0 +1,47 @@
+name: Test hackathon setup
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test-setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+
+      - name: Install Python dependencies and train the MNIST model
+        shell: bash
+        run: |
+          python -m venv env
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            source env/Scripts/activate
+          else
+            source env/bin/activate
+          fi
+          python -m pip install numpy torch torchvision
+          python MNIST/download_mnist.py
+          python MNIST/train_mnist.py
+          test -s MNIST/weights/mnist-tanh128nodes4layers.pt
+
+      - name: Install Julia dependencies
+        run: julia --project=MNIST -e "import Pkg; Pkg.instantiate()"
+      - name: Test PythonCall
+        run: julia --project=MNIST MNIST/test-pythoncall.jl
+      - name: Load trained model with PythonCall
+        run: julia --project=MNIST MNIST/test-pythoncall.jl MNIST/weights/mnist-tanh128nodes4layers.pt
+      - name: Test JuMP and Ipopt
+        run: julia --project=MNIST MNIST/test-JuMP.jl
+      - name: Test MathOptAI with PythonCall
+        run: julia --project=MNIST MNIST/test-MathOptAI-PythonCall.jl
