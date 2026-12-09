@@ -11,6 +11,6 @@ predictor = MathOptAI.Tanh()
 y, _ = MathOptAI.add_predictor(model, MathOptAI.Tanh(), x)
 @objective(model, Min, y[1] + 2*y[2])
 
-#set_optimizer_attribute(model, "linear_solver", "spral")
 optimize!(model)
 println(JuMP.value.(x))
+assert_is_solved_and_feasible(model)

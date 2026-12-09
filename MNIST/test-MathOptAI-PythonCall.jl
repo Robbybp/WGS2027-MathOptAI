@@ -31,6 +31,7 @@ function solve_optimization(fpath)
     # Note that the model's outputs correspond to digits 0-9.
     @constraint(model, y[2] >= 0.7)
     optimize!(model)
+    assert_is_solved_and_feasible(model)
     return
 end
 
