@@ -87,20 +87,12 @@ To do this, every time we run Julia, we will use the `--project=MNIST` argument.
 After installing Julia, run the following with `julia --project=MNIST`.
 ```julia
 import Pkg
-Pkg.add("JuMP")
-Pkg.add("MathOptInterface")
-Pkg.add("Ipopt")
-Pkg.add("CondaPkg")
-Pkg.add("PythonCall")
-Pkg.add("MathOptAI")
-
-import CondaPkg
-CondaPkg.add("numpy")
-CondaPkg.add("pytorch")
+Pkg.instantiate()
 ```
 
-You should now see Project.toml, Manifest.toml, and CondaPkg.toml
-files in your MNIST directory.
+This installs dependencies that are listed in the `MNIST/Project.toml` and
+`MNIST/CondaPkg.toml` files. You should also see a `Manifest.toml` file in this
+directory after completing this step.
 
 > [!NOTE]
 > We have installed CondaPkg and PythonCall in order to call Python from Julia.
