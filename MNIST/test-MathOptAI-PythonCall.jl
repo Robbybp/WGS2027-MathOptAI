@@ -30,6 +30,7 @@ function solve_optimization(fpath)
     @objective(model, Min, sum(x[i]^2 for i in 1:n_inputs))
     # Note that the model's outputs correspond to digits 0-9.
     @constraint(model, y[2] >= 0.7)
+    set_optimizer_attribute(model, "tol", 1e-6)
     optimize!(model)
     assert_is_solved_and_feasible(model)
     return
