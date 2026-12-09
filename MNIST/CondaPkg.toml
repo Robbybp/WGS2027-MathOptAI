@@ -1,0 +1,7 @@
+[deps]
+numpy = ""
+pytorch = ""
+
+[compat]
+numpy = "2"
+pytorch = "2.14"
